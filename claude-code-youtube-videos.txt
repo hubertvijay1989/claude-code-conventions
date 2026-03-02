@@ -1,0 +1,70 @@
+# Claude Code YouTube Videos
+# All 45 videos included in claude-code-top-300.txt
+# Format: URL | Creator | Title | Views (approx) | Duration
+
+# === FULL COURSES (Comprehensive) ===
+https://www.youtube.com/watch?v=QoQBzR1NIqI | Nick Saraev | CLAUDE CODE FULL COURSE 4 HOURS: Build & Sell (2026) | 386K | 4:10:43
+https://www.youtube.com/watch?v=mZzhfPle9QU | John Kim | How I use Claude Code (Meta Staff Engineer Tips) - 50 tips | 193K | 46:13
+https://www.youtube.com/watch?v=Ffh9OeJ7yxw | Edmund Yong | 800+ hours of Learning Claude Code in 8 minutes (2026) | 550K | 8:01
+https://www.youtube.com/watch?v=2bsfQThGXxc | Unknown | How to Automate Your Life & Work w/ Claude Code: Ultimate Guide | - | 41:00
+https://www.youtube.com/watch?v=rfDvkSkelhg | Unknown | 6 Months of Claude Code Lessons in 27 Minutes | - | 27:00
+https://www.youtube.com/watch?v=6eBSHbLKuN0 | Anthropic | Mastering Claude Code in 30 minutes | - | 30:00
+https://www.youtube.com/watch?v=s-Mc26Ytz10 | Anthropic | Build Your First App with AI – Claude Code | - | -
+
+# === BEGINNER TUTORIALS ===
+https://www.youtube.com/watch?v=eMZmDH3T2bY | Kevin Stratvert | Claude Code Tutorial for Beginners | 416K | 14:44
+https://www.youtube.com/watch?v=ntDIxaeo3Wg | Tech With Tim | Claude Code – Full Tutorial for Beginners | - | -
+https://www.youtube.com/watch?v=v1ynWeHhzXs | Allie K Miller | Claude Code for Absolute Beginners: STEP-BY-STEP TUTORIAL | 32K | 43:15
+https://www.youtube.com/watch?v=ZlDnsf_DOzg | Unknown | Every Claude Code Concept Explained for Normal People | - | -
+
+# === SETUP & CONFIGURATION ===
+https://www.youtube.com/watch?v=SUysp3sJHbA | Net Ninja | Claude Code Tutorial #1 – Introduction & Setup | - | -
+https://www.youtube.com/watch?v=i_OHQH4-M2Y | Net Ninja | Claude Code Tutorial #2 – CLAUDE.md Files & /init | 154K | 12:18
+https://www.youtube.com/watch?v=P-5bWpUbO60 | Eric Tech | Claude Code Setup That Actually Works - Full Tutorial 2025 | 43K | 13:12
+https://www.youtube.com/watch?v=AKKx1PoNtnM | Abhishek Veeramalla | Setup Claude Code for FREE in 3 Simple steps | 58K | 8:13
+https://www.youtube.com/watch?v=L8TNQ_jSD90 | JorgeConsulting | The SECRET Claude Code Setup that Talks to You Using Hooks | 2.2K | 4:13
+https://www.youtube.com/watch?v=oYEqwsqy2UQ | Mike Murphy | How to Create a CLAUDE.md File | - | -
+https://www.youtube.com/watch?v=9tmsq-Gvx6g | Unknown | Never Run claude /init – opinionated CLAUDE.md & agent setup | - | -
+
+# === TIPS & PRO TECHNIQUES ===
+https://www.youtube.com/watch?v=WwdIYp5fuxY | Academind / Max Schwarzmuller | My top 6 tips & ways of using Claude Code efficiently | 100K | 17:44
+https://www.youtube.com/watch?v=Z8b6h8cNx-Y | Morning Maker Show | Be a pro at Claude Code in 9 min! 31 tips: commands, prompts, hooks, MCPs | 17K | 9:06
+
+# === SKILLS ===
+https://www.youtube.com/watch?v=GmOY1PV6XdQ | Unknown | Skills.md + Claude.md Just Changed EVERYTHING | - | -
+https://www.youtube.com/watch?v=kFpLzCVLA20 | Unknown | I finally CRACKED Claude Agent Skills | - | -
+https://www.youtube.com/watch?v=TzJecWCbex0 | Unknown | Anthropic's Full Claude Skills Guide in 22 Minutes | - | -
+https://www.youtube.com/watch?v=bFC1QGEQ2E8 | Unknown | Claude Skills Explained: 4 Skills to 10x Your Coding Workflow | - | -
+https://www.youtube.com/watch?v=iLMYYGCH_K4 | Matt Maher | 60 Seconds to Build a Claude Code Skill | - | -
+https://www.youtube.com/watch?v=vIUJ4Hd7be0 | Leon van Zyl | Claude Code Skills – The Only Tutorial You Need | - | -
+
+# === SUBAGENTS & AGENT TEAMS ===
+https://www.youtube.com/watch?v=-GyX21BL1Nw | Cole Medin | Turn Claude Code into Your Full Engineering Team with Subagents | 27K | 20:25
+https://www.youtube.com/watch?v=-1K_ZWDKpU0 | Unknown | Claude Code's Agent Teams Are Insane - Multiple AI Agents Coding Together | - | -
+https://www.youtube.com/watch?v=DAaw7Ao_zUc | pookie | AI Coding Agents Advanced Guide: Subagents, Skills, MCP, LSP, Hooks | - | -
+
+# === HOOKS & AUTOMATION ===
+https://www.youtube.com/watch?v=09dggS8KwBc | Unknown | Self-Improving Claude Code: Hooks, Skills, and Session Automation | - | -
+https://www.youtube.com/watch?v=jzf7DQa2CAc | Matt Kuda | How I Use Claude Code With Skills, MCP, Agents & Plugins | - | -
+
+# === WORKFLOWS & BEST PRACTICES ===
+https://www.youtube.com/watch?v=yZvDo_n12ns | Unknown | Claude Code Workflows That Will 10x Your Productivity | - | -
+https://www.youtube.com/watch?v=rwINWaG16xM | Unknown | Mastering Claude Code: Best Practices and Advanced Workflows | - | -
+https://www.youtube.com/watch?v=WdD6uD_kupY | Unknown | The greatest Claude Code workflow ever (10x your speed) | - | -
+
+# === WORKTREES & PARALLEL CODING ===
+https://www.youtube.com/watch?v=z_VI51k-tn0 | Unknown | Claude Code Worktrees in 7 Minutes | - | -
+https://www.youtube.com/watch?v=JHbEn_V33JI | Unknown | Claude Code + Git Worktree = The Ultimate Dev Workflow | - | -
+https://www.youtube.com/watch?v=f8RnRuaxee8 | Unknown | Claude 4 Advanced AI Coding: How I PARALLELIZE Claude Code with Git Worktrees | - | -
+
+# === CONTEXT ENGINEERING ===
+https://www.youtube.com/watch?v=ySA9tJ8RfVM | Kenny Liao | Make Claude Code 100x BETTER (Context Engineering) | 14K | -
+
+# === OTHER (IDs from earlier searches, titles unconfirmed) ===
+https://www.youtube.com/watch?v=2Vcn2bAu2FA | Unknown | Claude Code video | - | -
+https://www.youtube.com/watch?v=HTu1OGWAn5w | Unknown | Claude Code video | - | -
+https://www.youtube.com/watch?v=aQvpqlSiUIQ | Unknown | Claude Code video | - | -
+https://www.youtube.com/watch?v=hqiStqp6FL4 | Unknown | Claude Code video | - | -
+https://www.youtube.com/watch?v=saggDHHnmtQ | Unknown | Claude Code video | - | -
+https://www.youtube.com/watch?v=wO8EboopboU | Unknown | Claude Code video | - | -
+https://www.youtube.com/watch?v=zKBPwDpBfhs | Unknown | Claude Code video | - | -

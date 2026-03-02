@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Conventions - User Guide</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242837;
+    --border: #2e3348;
+    --text: #e0e0e8;
+    --text-dim: #8b8fa3;
+    --accent: #6e56cf;
+    --accent-light: #9b8afc;
+    --green: #30a46c;
+    --green-dim: #1b4332;
+    --orange: #e5922e;
+    --orange-dim: #4a3520;
+    --blue: #3b82f6;
+    --blue-dim: #1e3a5f;
+    --red: #e5484d;
+    --cyan: #00b8d4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .sidebar-title {
+    padding: 0 20px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-title span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .nav-group { margin-bottom: 8px; }
+
+  .nav-group-label {
+    padding: 8px 20px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-dim);
+  }
+
+  .nav-link {
+    display: block;
+    padding: 6px 20px 6px 28px;
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--surface2);
+    border-left-color: var(--accent);
+  }
+
+  /* Main content */
+  .main {
+    padding: 48px 64px 96px;
+    max-width: 960px;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--accent-light), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 600px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    min-width: 120px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-light);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 56px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 24px 0 10px;
+    color: var(--text);
+  }
+
+  p { margin-bottom: 12px; color: var(--text-dim); }
+
+  /* Code blocks */
+  code {
+    font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--surface2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent-light);
+  }
+
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    line-height: 1.5;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .comment { color: var(--text-dim); }
+  .keyword { color: var(--accent-light); }
+  .string { color: var(--green); }
+  .flag { color: var(--orange); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 14px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+  }
+
+  td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  tr:hover td { background: var(--surface); }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .tag-command { background: var(--blue-dim); color: var(--blue); }
+  .tag-skill { background: var(--green-dim); color: var(--green); }
+  .tag-agent { background: var(--orange-dim); color: var(--orange); }
+
+  /* Keyword pills */
+  .keyword-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .kw-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .kw-name {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .kw-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* Workflow diagram */
+  .workflow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+
+  .wf-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-light);
+    white-space: nowrap;
+  }
+
+  .wf-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    padding: 0 6px;
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+
+  .callout-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent-light);
+    margin-bottom: 4px;
+  }
+
+  .callout-body {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .callout.warning { border-left-color: var(--orange); }
+  .callout.warning .callout-title { color: var(--orange); }
+
+  .callout.tip { border-left-color: var(--green); }
+  .callout.tip .callout-title { color: var(--green); }
+
+  /* Component list */
+  .comp-list {
+    columns: 2;
+    column-gap: 24px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 2;
+  }
+
+  .comp-list code {
+    font-size: 12px;
+  }
+
+  /* Search */
+  .search-box {
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+    margin-bottom: 16px;
+  }
+
+  .search-box:focus { border-color: var(--accent); }
+  .search-box::placeholder { color: var(--text-dim); }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+    text-align: center;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-dim);
+  }
+
+  .arch-diagram .layer {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 6px;
+    margin: 4px;
+    font-weight: 600;
+  }
+
+  .layer-agent { background: var(--orange-dim); color: var(--orange); border: 1px solid var(--orange); }
+  .layer-command { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+  .layer-skill { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+  .layer-base { background: var(--surface2); color: var(--text-dim); border: 1px solid var(--border); }
+
+  .arch-arrow {
+    display: block;
+    color: var(--text-dim);
+    font-size: 16px;
+    margin: 2px 0;
+  }
+
+  /* Decision tree */
+  .decision-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+
+  .decision-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .decision-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .decision-card-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .decision-card-subtitle {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .decision-body {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .decision-body strong { color: var(--text); }
+
+  .decision-use, .decision-not {
+    margin: 8px 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .decision-use {
+    background: var(--green-dim);
+    border: 1px solid #1b4332;
+  }
+
+  .decision-use::before {
+    content: 'USE WHEN ';
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--green);
+  }
+
+  .decision-not {
+    background: rgba(229, 72, 77, 0.08);
+    border: 1px solid rgba(229, 72, 77, 0.2);
+  }
+
+  .decision-not::before {
+    content: 'NOT FOR ';
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--red);
+  }
+
+  .decision-example {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 6px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--accent-light);
+  }
+
+  .vs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  .vs-table th {
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--text);
+    padding: 12px 14px;
+  }
+
+  .vs-table td {
+    padding: 10px 14px;
+    vertical-align: top;
+  }
+
+  .vs-table .check { color: var(--green); font-weight: 700; }
+  .vs-table .cross { color: var(--text-dim); }
+
+  .flowchart {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 2.2;
+    color: var(--text-dim);
+  }
+
+  .flowchart .q {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .flowchart .a {
+    color: var(--accent-light);
+    font-weight: 600;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+  }
+
+  .flowchart .indent { padding-left: 24px; }
+  .flowchart .indent2 { padding-left: 48px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 24px 20px 64px; }
+    .stats { flex-wrap: wrap; }
+    .card-grid { grid-template-columns: 1fr; }
+    .keyword-grid { grid-template-columns: 1fr; }
+    .comp-list { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-title">
+      Claude Code Conventions
+      <span>v3.1 &middot; 63 components &middot; Updated 2026-02-15</span>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Getting Started</div>
+      <a href="#quickstart" class="nav-link">Quick Start</a>
+      <a href="#which-tool" class="nav-link">Which Tool Should I Use?</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#architecture" class="nav-link">Architecture</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Core Concepts</div>
+      <a href="#commands" class="nav-link">Commands (27)</a>
+      <a href="#skills" class="nav-link">Skills (22)</a>
+      <a href="#agents" class="nav-link">Agents (14)</a>
+      <a href="#magic-keywords" class="nav-link">Magic Keywords</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Workflows</div>
+      <a href="#workflows" class="nav-link">Common Workflows</a>
+      <a href="#parallel" class="nav-link">Parallel Execution</a>
+      <a href="#context" class="nav-link">Context Management</a>
+      <a href="#best-practices" class="nav-link">Best Practices</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Reference</div>
+      <a href="#discovery" class="nav-link">Component Discovery</a>
+      <a href="#all-components" class="nav-link">All Components</a>
+      <a href="#adding" class="nav-link">Adding Components</a>
+      <a href="#conventions" class="nav-link">Conventions</a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Claude Code Conventions</h1>
+      <p>A global component system for Claude Code: 63 reusable skills, commands, and agents that auto-discover each other by capability.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">27</div>
+          <div class="stat-label">Commands</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">22</div>
+          <div class="stat-label">Skills</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">14</div>
+          <div class="stat-label">Agents</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">7</div>
+          <div class="stat-label">Keywords</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start -->
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <p>The universal entry point is <code>/do</code>. Type it followed by what you want, and it auto-routes to the right component.</p>
+
+      <pre><code><span class="comment"># Let /do figure out what to run</span>
+<span class="keyword">/do</span> <span class="string">fix the login bug in auth.ts</span>
+<span class="keyword">/do</span> <span class="string">add unit tests to the user service</span>
+<span class="keyword">/do</span> <span class="string">review the latest PR changes</span>
+
+<span class="comment"># Or use specific commands directly</span>
+<span class="keyword">/explore</span>           <span class="comment"># Understand the codebase first</span>
+<span class="keyword">/architect</span>         <span class="comment"># Plan before building</span>
+<span class="keyword">/implement</span>         <span class="comment"># Write code from a plan</span>
+<span class="keyword">/verify</span>            <span class="comment"># Run tests, lint, type-check</span>
+<span class="keyword">/commit</span>            <span class="comment"># Safe commit with review</span>
+
+<span class="comment"># Prefix with a magic keyword for instant mode</span>
+<span class="keyword">ultrawork:</span> <span class="string">add tests to all 50 service files</span>
+<span class="keyword">deep:</span> <span class="string">analyze security of the auth module</span>
+<span class="keyword">eco:</span> <span class="string">find all files importing lodash</span></code></pre>
+
+      <div class="callout tip">
+        <div class="callout-title">Tip</div>
+        <div class="callout-body">You don't need to memorize components. Type <code>/do</code> + a natural language description, and the system classifies your intent and routes automatically.</div>
+      </div>
+    </section>
+
+    <!-- Which Tool Should I Use? -->
+    <section id="which-tool">
+      <h2>Which Tool Should I Use?</h2>
+      <p>The most common question. Here's how to decide.</p>
+
+      <!-- Quick decision flowchart -->
+      <h3>Decision Flowchart</h3>
+      <div class="flowchart">
+        <div class="q">Is your task about running things in parallel?</div>
+        <div class="indent">
+          <span class="q">Yes &rarr;</span> Does each subtask touch <strong>specific files</strong> with no overlap?<br>
+          <div class="indent2"><span class="q">Yes &rarr;</span> <span class="a">ultrawork: [partition]</span> &nbsp;(files are partitioned, zero conflicts)</div>
+          <div class="indent2"><span class="q">No &rarr;</span> Could individual tasks fail and need retry?</div>
+          <div class="indent2">
+            <div class="indent"><span class="q">Yes &rarr;</span> <span class="a">swarm:</span> &nbsp;(routes to /ultrawork swarm mode)</div>
+            <div class="indent"><span class="q">No &rarr;</span> <span class="a">ultrawork:</span> &nbsp;(general parallel agents)</div>
+          </div>
+        </div>
+        <div class="indent">
+          <span class="q">No &rarr;</span> Is it a quick lookup or simple search?<br>
+          <div class="indent2"><span class="q">Yes &rarr;</span> <span class="a">eco:</span> &nbsp;(uses Haiku, saves tokens)</div>
+          <div class="indent2"><span class="q">No &rarr;</span> Does it need deep analysis or security review?</div>
+          <div class="indent2">
+            <div class="indent"><span class="q">Yes &rarr;</span> <span class="a">deep:</span> &nbsp;(uses Opus, thorough)</div>
+            <div class="indent"><span class="q">No &rarr;</span> Do you need multiple perspectives or a decision?</div>
+            <div class="indent">
+              <div class="indent"><span class="q">From different AI models &rarr;</span> <span class="a">council:</span></div>
+              <div class="indent"><span class="q">From domain experts &rarr;</span> <span class="a">experts:</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parallel tools deep dive -->
+      <h3>Parallel Execution: ultrawork modes</h3>
+      <p>The /ultrawork command supports three modes: general parallel agents, file partitioning, and swarm (fault-tolerant queue). The <code>swarm:</code> magic keyword routes to /ultrawork (swarm mode). Picking the wrong mode works but is suboptimal.</p>
+
+      <table class="vs-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>/ultrawork (general)</th>
+            <th>/ultrawork (partition)</th>
+            <th>/ultrawork (swarm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mental model</strong></td>
+            <td>Team of agents working on separate tasks</td>
+            <td>Each worker owns exclusive files</td>
+            <td>Job queue that retries failures</td>
+          </tr>
+          <tr>
+            <td><strong>File conflicts?</strong></td>
+            <td>Possible (agents may touch same files)</td>
+            <td><span class="check">Impossible</span> (files partitioned)</td>
+            <td>Possible (tasks are independent)</td>
+          </tr>
+          <tr>
+            <td><strong>Failure handling</strong></td>
+            <td>Agent fails, others continue</td>
+            <td>Worker fails, its files unprocessed</td>
+            <td><span class="check">Auto-retry</span> with backoff</td>
+          </tr>
+          <tr>
+            <td><strong>Task count</strong></td>
+            <td>2&ndash;10 diverse subtasks</td>
+            <td>Scales with file count</td>
+            <td><span class="check">10&ndash;1000+</span> similar tasks</td>
+          </tr>
+          <tr>
+            <td><strong>Model routing</strong></td>
+            <td><span class="check">Smart</span> (Haiku/Sonnet/Opus per task)</td>
+            <td>Smart (inherits ultrawork routing)</td>
+            <td>Fixed per queue</td>
+          </tr>
+          <tr>
+            <td><strong>Speed</strong></td>
+            <td>2&ndash;5x</td>
+            <td><span class="check">3&ndash;5x</span> (no conflicts = faster)</td>
+            <td>2&ndash;10x</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--blue-dim);color:var(--blue);">UW</div>
+          <div>
+            <div class="decision-card-title">ultrawork:</div>
+            <div class="decision-card-subtitle">Parallel background agents with smart model routing</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          Spawns multiple background agents that work independently. Each agent gets its own context and can use different models (Haiku for simple tasks, Opus for complex ones). Think of it as <strong>delegating to a team</strong> where each person has a different specialty. Also supports <strong>partition mode</strong> for file-exclusive workers (use <code>[partition]</code> or the <code>ultrapilot:</code> alias).
+          <div class="decision-use">You have <strong>2&ndash;10 distinct subtasks</strong> that require different approaches or complexity levels. E.g., "add tests to services, update docs, and refactor the config module" &mdash; each is a different kind of work. For file-based bulk changes, use <strong>partition mode</strong>.</div>
+          <div class="decision-not">All tasks are identical batch items that may fail (use swarm).</div>
+          <div class="decision-example">ultrawork: add tests to all 50 service files</div>
+        </div>
+      </div>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--orange-dim);color:var(--orange);">SW</div>
+          <div>
+            <div class="decision-card-title">swarm:</div>
+            <div class="decision-card-subtitle">Routes to /ultrawork (swarm mode) &mdash; fault-tolerant queue</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          A magic keyword that routes to <code>/ultrawork</code> in swarm mode. Creates a SQLite-backed task queue where each task is tracked, retried on failure, and marked complete. Think of it as a <strong>reliable job processor</strong> &mdash; even if some jobs fail, the system keeps going and retries them.
+          <div class="decision-use">You have <strong>10&ndash;1000+ similar tasks</strong> where some might fail and need retry. E.g., "process 100 GitHub issues" &mdash; each issue is independent, some might hit rate limits, but you want all completed eventually.</div>
+          <div class="decision-not">Tasks are few and diverse (use ultrawork). Tasks edit overlapping files (use ultrawork [partition]).</div>
+          <div class="decision-example">swarm: process these 100 GitHub issues</div>
+        </div>
+      </div>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--green-dim);color:var(--green);">P</div>
+          <div>
+            <div class="decision-card-title">ultrawork: [partition]</div>
+            <div class="decision-card-subtitle">File-partitioned parallel execution (partition mode)</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          A mode of ultrawork that splits target files into partitions, assigns each partition to a worker with <strong>exclusive ownership</strong>. No two workers ever touch the same file. Think of it as <strong>dividing a codebase into territories</strong>. Activated via <code>[partition]</code> flag or the <code>ultrapilot:</code> / <code>up:</code> shorthand aliases.
+          <div class="decision-use">You need to make the <strong>same change across many files</strong> &mdash; renames, refactors, adding imports, updating patterns. E.g., "rename getData to fetchData everywhere" &mdash; each file is independent, and exclusive ownership means zero merge conflicts.</div>
+          <div class="decision-not">Tasks aren't file-based (use ultrawork). Tasks need to interact with external systems (use swarm).</div>
+          <div class="decision-example">ultrawork: [partition] rename getData to fetchData everywhere<br>ultrapilot: rename getData to fetchData everywhere  <span style="color:var(--text-dim)">(alias)</span></div>
+        </div>
+      </div>
+
+      <!-- Model tier tools -->
+      <h3>Model Selection: eco vs deep</h3>
+      <p>These control which AI model handles your request. Use them to save tokens or get deeper analysis.</p>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--green-dim);color:var(--green);">$</div>
+          <div>
+            <div class="decision-card-title">eco:</div>
+            <div class="decision-card-subtitle">Haiku model &mdash; fast, cheap, good for simple tasks</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          Routes your request to Claude Haiku, the fastest and most token-efficient model. <strong>Great for tasks where speed matters more than depth.</strong>
+          <div class="decision-use"><strong>Simple lookups, searches, and quick questions.</strong> "Find all files importing lodash", "list all React components", "what does this function do?" &mdash; tasks with clear, factual answers.</div>
+          <div class="decision-not">Architecture decisions, security reviews, complex debugging, or anything requiring nuanced analysis.</div>
+          <div class="decision-example">eco: find all files importing lodash</div>
+        </div>
+      </div>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--accent);color:white;">++</div>
+          <div>
+            <div class="decision-card-title">deep:</div>
+            <div class="decision-card-subtitle">Opus model &mdash; thorough, careful, best reasoning</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          Routes to Claude Opus, the most capable model. <strong>Use when correctness and thoroughness matter more than speed.</strong>
+          <div class="decision-use"><strong>Security audits, architecture planning, complex debugging, performance analysis.</strong> "Analyze security of the auth module", "design the database schema", "find the race condition" &mdash; tasks requiring deep reasoning.</div>
+          <div class="decision-not">Simple searches, file lookups, or routine code generation where Sonnet (default) is sufficient.</div>
+          <div class="decision-example">deep: analyze security of auth module</div>
+        </div>
+      </div>
+
+      <!-- Consensus tools -->
+      <h3>Getting Perspectives: council vs experts</h3>
+      <p>Both give you multiple viewpoints, but from different sources.</p>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--blue-dim);color:var(--blue);">C</div>
+          <div>
+            <div class="decision-card-title">council:</div>
+            <div class="decision-card-subtitle">Multi-model consensus &mdash; different AI models vote</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          Sends your question to <strong>multiple Claude models</strong> (Haiku, Sonnet, Opus) and synthesizes their responses with a voting mechanism. Each model has different strengths &mdash; the consensus reduces individual model bias.
+          <div class="decision-use"><strong>Binary or multi-option decisions</strong> where you want balanced input. "Should we use GraphQL or REST?", "Monorepo or multi-repo?", "Is this approach safe?" &mdash; questions with tradeoffs.</div>
+          <div class="decision-not">Domain-specific expertise needed (use experts). Implementation work (use /implement).</div>
+          <div class="decision-example">council: should we use GraphQL or REST?</div>
+        </div>
+      </div>
+
+      <div class="decision-card">
+        <div class="decision-card-header">
+          <div class="decision-icon" style="background:var(--orange-dim);color:var(--orange);">E</div>
+          <div>
+            <div class="decision-card-title">experts:</div>
+            <div class="decision-card-subtitle">Multi-expert panel &mdash; domain specialists weigh in</div>
+          </div>
+        </div>
+        <div class="decision-body">
+          Spawns <strong>multiple expert personas</strong> (Security Expert, Performance Expert, DX Expert, Architecture Expert, etc.) that each analyze your question from their domain. More depth than council, more diverse perspectives.
+          <div class="decision-use"><strong>Complex reviews requiring multiple specialties.</strong> "Review our database schema" (security + performance + scalability perspectives), "Evaluate our API design" (DX + architecture + testing angles).</div>
+          <div class="decision-not">Simple yes/no decisions (use council). Quick lookups (use eco).</div>
+          <div class="decision-example">experts: review our database schema</div>
+        </div>
+      </div>
+
+      <!-- Quick reference table -->
+      <h3>Quick Reference: "I want to..."</h3>
+      <table>
+        <thead>
+          <tr><th>I want to...</th><th>Use</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Do the same thing to 50+ files</td><td><code>ultrawork: [partition]</code></td><td>File partitioning prevents conflicts</td></tr>
+          <tr><td>Process a batch of issues/PRs/items</td><td><code>swarm:</code></td><td>Retry logic handles failures</td></tr>
+          <tr><td>Split a complex task into subtasks</td><td><code>ultrawork:</code></td><td>Each agent handles one piece</td></tr>
+          <tr><td>Quickly find/search something</td><td><code>eco:</code></td><td>Haiku is fast and cheap</td></tr>
+          <tr><td>Deeply analyze code for security/bugs</td><td><code>deep:</code></td><td>Opus catches subtle issues</td></tr>
+          <tr><td>Choose between options (A vs B)</td><td><code>council:</code></td><td>Multiple models reduce bias</td></tr>
+          <tr><td>Get expert review of a design</td><td><code>experts:</code></td><td>Domain specialists find different issues</td></tr>
+          <tr><td>Not sure which to pick</td><td><code>/do</code></td><td>Auto-selects the right tool for you</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <div class="callout-title">Still unsure?</div>
+        <div class="callout-body">Just use <code>/do</code> and let the system choose. It classifies your intent and routes automatically to the best component. You can always override with a specific keyword later.</div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <h2>How It Works</h2>
+      <p>The system has three layers of components that auto-discover and invoke each other based on declared capabilities.</p>
+
+      <h3>Component Types</h3>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Role</th><th>Examples</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Skills</strong></td>
+            <td>Knowledge patterns and domain expertise. Provide capabilities that other components consume.</td>
+            <td>code-review, python, frontend-design</td>
+          </tr>
+          <tr>
+            <td><strong>Commands</strong></td>
+            <td>Actions you invoke with <code>/name</code>. Orchestrate skills into workflows.</td>
+            <td>/explore, /implement, /verify, /commit</td>
+          </tr>
+          <tr>
+            <td><strong>Agents</strong></td>
+            <td>Autonomous coordinators. Spawn sub-agents, manage multi-step processes.</td>
+            <td>orchestrator, code-reviewer, qa-engineer</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Auto-Discovery</h3>
+      <p>Every component declares what capabilities it <strong>provides</strong> and what it <strong>uses</strong>. The system wires them together automatically&mdash;no manual configuration needed.</p>
+
+      <pre><code><span class="comment"># In manifest.json, each component declares:</span>
+"code-review": {
+  "<span class="keyword">provides</span>": { "capabilities": ["review", "code-quality", "pr-review"] },
+  "<span class="keyword">uses</span>": { "commands": ["/explore"] },
+  "<span class="keyword">triggers</span>": ["review code", "check quality", "PR review"]
+}</code></pre>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture">
+      <h2>Architecture</h2>
+
+      <div class="arch-diagram">
+        <div><span class="layer layer-agent">Agents</span> <span style="color:var(--text-dim)">&mdash; coordinate everything</span></div>
+        <span class="arch-arrow">&darr; use &darr;</span>
+        <div><span class="layer layer-command">Commands</span> <span style="color:var(--text-dim)">&mdash; user-invoked actions</span></div>
+        <span class="arch-arrow">&darr; use &darr;</span>
+        <div><span class="layer layer-skill">Skills</span> <span style="color:var(--text-dim)">&mdash; domain knowledge</span></div>
+        <span class="arch-arrow">&darr; inherit &darr;</span>
+        <div><span class="layer layer-base">_base</span> <span style="color:var(--text-dim)">&mdash; foundational patterns</span></div>
+      </div>
+
+      <h3>Key Files</h3>
+      <table>
+        <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>~/.claude/manifest.json</code></td><td>Component registry &mdash; source of truth for all components</td></tr>
+          <tr><td><code>~/.claude/CLAUDE.md</code></td><td>Global instructions loaded every session (~2.8KB)</td></tr>
+          <tr><td><code>~/.claude/CONVENTIONS.md</code></td><td>Development standards for creating components</td></tr>
+          <tr><td><code>~/.claude/bin/cq</code></td><td>CLI query tool for on-demand component lookup</td></tr>
+          <tr><td><code>~/.claude/skills/_base/SKILL.md</code></td><td>Base patterns all skills inherit</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Context Efficiency</h3>
+      <p>The system uses progressive loading to minimize token usage:</p>
+      <table>
+        <thead><tr><th>Phase</th><th>Action</th><th>Token Cost</th></tr></thead>
+        <tbody>
+          <tr><td>1. Discover</td><td><code>cq search/get</code> for metadata</td><td>~200 bytes</td></tr>
+          <tr><td>2. Scan</td><td>Read first 15 lines of component</td><td>~400 bytes</td></tr>
+          <tr><td>3. Full Load</td><td>Read entire file when executing</td><td>5&ndash;30KB</td></tr>
+          <tr><td>4. Dependencies</td><td>Load at the phase that needs them</td><td>On demand</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Commands -->
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>Commands are actions invoked with <code>/name</code>. There are 27 active commands.</p>
+
+      <h3>Essential Commands</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">/do</div>
+          <div class="card-desc">Universal entry point. Auto-classifies your request and routes to the best component(s). Use this when unsure what to run.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/explore</div>
+          <div class="card-desc">Read-only codebase exploration. Understand code before making changes. Automatically discovers relevant components.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/architect</div>
+          <div class="card-desc">Plan implementation from a brief or ticket. Creates a detailed technical spec with step-by-step plan.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/implement</div>
+          <div class="card-desc">Write code from an approved plan (PLAN.md) or a direct task description. Supports inline planning for specific requests.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/verify</div>
+          <div class="card-desc">Run linter, tests, and type checks. Automatically fixes errors found. Your quality gate before committing.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/commit</div>
+          <div class="card-desc">Safe git commit with pre-commit checks. Reviews for debug code, secrets, and TODOs before committing. Inlines commit-helper skill patterns.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/tdd</div>
+          <div class="card-desc">Test-driven development cycle: RED (write failing test) &rarr; GREEN (make it pass) &rarr; REFACTOR (clean up).</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/consensus</div>
+          <div class="card-desc">Multi-model voting or multi-expert analysis. Get balanced perspectives on design decisions.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+        <div class="card">
+          <div class="card-title">/ai-ready</div>
+          <div class="card-desc">Assess or improve codebase AI-friendliness. Scores 10 dimensions and generates CLAUDE.md, .claudeignore for any project.</div>
+          <span class="card-tag tag-command">command</span>
+        </div>
+      </div>
+
+      <h3>All Commands</h3>
+      <div class="comp-list">
+        <code>/do</code> &mdash; Universal auto-dispatcher<br>
+        <code>/explore</code> &mdash; Codebase exploration<br>
+        <code>/architect</code> &mdash; Implementation planning<br>
+        <code>/implement</code> &mdash; Execute implementation plan<br>
+        <code>/verify</code> &mdash; Tests, lint, type-check<br>
+        <code>/commit</code> &mdash; Safe git commit (inlines commit-helper)<br>
+        <code>/tdd</code> &mdash; Test-driven development<br>
+        <code>/consensus</code> &mdash; Multi-model consensus<br>
+        <code>/ultrawork</code> &mdash; Parallel agents (3 modes: general, partition, swarm)<br>
+        <code>/browse</code> &mdash; Browser automation<br>
+        <code>/scrape</code> &mdash; Web data extraction<br>
+        <code>/deploy</code> &mdash; Deploy to cloud/stores<br>
+        <code>/handoff</code> &mdash; Save session state<br>
+        <code>/catchup</code> &mdash; Restore session state<br>
+        <code>/workflow</code> &mdash; Multi-step orchestration<br>
+        <code>/status</code> &mdash; Project status check (includes verify mode)<br>
+        <code>/perf-debug</code> &mdash; Performance debugging<br>
+        <code>/change-history</code> &mdash; Git change analysis<br>
+        <code>/init-project</code> &mdash; Project scaffolding<br>
+        <code>/setup-env</code> &mdash; Environment config<br>
+        <code>/migrate-db</code> &mdash; Database migrations<br>
+        <code>/audit</code> &mdash; Setup auditing<br>
+        <code>/search-flights</code> &mdash; Flight search<br>
+        <code>/test-mobile</code> &mdash; Mobile testing<br>
+        <code>/create-component</code> &mdash; Component scaffolding (inlines component-creator)<br>
+        <code>/ai-ready</code> &mdash; AI-friendliness assessment and context generation<br>
+        <code>/regenerate-index</code> &mdash; Update discovery index<br>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <p>Skills encode domain expertise and patterns. They are auto-invoked by commands and agents that need their capabilities. 22 active skills.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">code-review</div>
+          <div class="card-desc">Code review checklist and patterns for reviewing PRs and changes. Includes two-stage review and security deep-dive modes. Used automatically by /commit.</div>
+          <span class="card-tag tag-skill">skill</span>
+        </div>
+        <div class="card">
+          <div class="card-title">python</div>
+          <div class="card-desc">Opinionated Python development with type safety, dependency injection, and Pydantic v2.</div>
+          <span class="card-tag tag-skill">skill</span>
+        </div>
+        <div class="card">
+          <div class="card-title">frontend-design</div>
+          <div class="card-desc">Create distinctive, production-grade frontend interfaces with modern CSS and component patterns.</div>
+          <span class="card-tag tag-skill">skill</span>
+        </div>
+        <div class="card">
+          <div class="card-title">javascript-typescript</div>
+          <div class="card-desc">JavaScript/TypeScript with ES6+, Node.js, React. Patterns and best practices.</div>
+          <span class="card-tag tag-skill">skill</span>
+        </div>
+        <div class="card">
+          <div class="card-title">context-compression</div>
+          <div class="card-desc">Progressive disclosure, observation masking, and compression for long sessions. Manages token budgets.</div>
+          <span class="card-tag tag-skill">skill</span>
+        </div>
+        <div class="card">
+          <div class="card-title">webapp-testing</div>
+          <div class="card-desc">Test web apps with Playwright &mdash; screenshots, UI interaction, console logs.</div>
+          <span class="card-tag tag-skill">skill</span>
+        </div>
+      </div>
+
+      <h3>All Skills</h3>
+      <div class="comp-list">
+        <code>anti-rationalization</code> &mdash; Discipline enforcement<br>
+        <code>ast-search</code> &mdash; AST-based code search<br>
+        <code>backend-development</code> &mdash; API &amp; database design<br>
+        <code>capability-discovery</code> &mdash; Component finder<br>
+        <code>code-refactoring</code> &mdash; Refactoring patterns<br>
+        <code>code-review</code> &mdash; Code review (includes two-stage, security modes)<br>
+        <code>comparison-research</code> &mdash; Comparison framework<br>
+        <code>context-compression</code> &mdash; Token management<br>
+        <code>deep-dive-investigator</code> &mdash; Multi-layer investigation<br>
+        <code>docs-fetcher</code> &mdash; Documentation fetcher<br>
+        <code>flight-search</code> &mdash; Flight search API<br>
+        <code>frontend-design</code> &mdash; UI/UX patterns<br>
+        <code>javascript-typescript</code> &mdash; JS/TS patterns<br>
+        <code>keyword-router</code> &mdash; Magic keyword routing<br>
+        <code>mcp-builder</code> &mdash; MCP server builder<br>
+        <code>mobile-app-development</code> &mdash; Mobile dev patterns<br>
+        <code>model-router</code> &mdash; Model selection<br>
+        <code>options-math</code> &mdash; Options pricing<br>
+        <code>python</code> &mdash; Python development<br>
+        <code>recursive-decomposition</code> &mdash; Large task decomposition<br>
+        <code>trading-portfolio</code> &mdash; Portfolio analysis<br>
+        <code>webapp-testing</code> &mdash; Playwright testing<br>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section id="agents">
+      <h2>Agents</h2>
+      <p>Agents are autonomous coordinators that spawn sub-agents and manage multi-step processes. 14 active agents.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">orchestrator</div>
+          <div class="card-desc">Coordinates multi-step workflows with dynamic component discovery. The brain behind /workflow.</div>
+          <span class="card-tag tag-agent">agent</span>
+        </div>
+        <div class="card">
+          <div class="card-title">code-reviewer</div>
+          <div class="card-desc">Strict code reviewer for auditing changes before commits. Checks for security, quality, and correctness. Supports Haiku model tier for faster reviews.</div>
+          <span class="card-tag tag-agent">agent</span>
+        </div>
+        <div class="card">
+          <div class="card-title">qa-engineer</div>
+          <div class="card-desc">QA automation engineer for running tests and analyzing failures. Drives /verify and /tdd. Supports Haiku model tier for faster test runs.</div>
+          <span class="card-tag tag-agent">agent</span>
+        </div>
+        <div class="card">
+          <div class="card-title">researcher</div>
+          <div class="card-desc">Read-only research assistant for exploring codebases and summarizing findings. Supports Haiku model tier for faster research.</div>
+          <span class="card-tag tag-agent">agent</span>
+        </div>
+        <div class="card">
+          <div class="card-title">architect</div>
+          <div class="card-desc">Senior software architect for planning implementations. Includes fullstack mode for end-to-end application planning (frontend, backend, infrastructure).</div>
+          <span class="card-tag tag-agent">agent</span>
+        </div>
+        <div class="card">
+          <div class="card-title">consensus-orchestrator</div>
+          <div class="card-desc">Orchestrates parallel consensus workers (models or experts) and synthesizes results.</div>
+          <span class="card-tag tag-agent">agent</span>
+        </div>
+      </div>
+
+      <h3>All Agents</h3>
+      <div class="comp-list">
+        <code>architect</code> &mdash; Implementation planning (includes fullstack mode)<br>
+        <code>code-reviewer</code> &mdash; Code auditing (includes Haiku tier)<br>
+        <code>consensus-orchestrator</code> &mdash; Consensus synthesis<br>
+        <code>data-engineer</code> &mdash; Database specialist<br>
+        <code>deployment-engineer</code> &mdash; Deployment automation<br>
+        <code>flight-orchestrator</code> &mdash; Flight search coordination<br>
+        <code>frontend-specialist</code> &mdash; UI/UX specialist<br>
+        <code>integration-specialist</code> &mdash; API integration<br>
+        <code>mobile-specialist</code> &mdash; Mobile development<br>
+        <code>orchestrator</code> &mdash; Workflow coordination<br>
+        <code>qa-engineer</code> &mdash; Test automation (includes Haiku tier)<br>
+        <code>refactor-specialist</code> &mdash; Refactoring<br>
+        <code>researcher</code> &mdash; Codebase research (includes Haiku tier)<br>
+        <code>tech-writer</code> &mdash; Documentation (includes context hygiene mode)<br>
+      </div>
+    </section>
+
+    <!-- Magic Keywords -->
+    <section id="magic-keywords">
+      <h2>Magic Keywords</h2>
+      <p>Prefix any request with a magic keyword to instantly activate a specific execution mode. No routing overhead.</p>
+
+      <div class="keyword-grid">
+        <div class="kw-pill">
+          <span class="kw-name">ultrawork:</span>
+          <span class="kw-desc">Spawn parallel background agents</span>
+        </div>
+        <div class="kw-pill">
+          <span class="kw-name">swarm:</span>
+          <span class="kw-desc">Routes to /ultrawork (swarm mode)</span>
+        </div>
+        <div class="kw-pill">
+          <span class="kw-name">ultrapilot:</span>
+          <span class="kw-desc">Alias for ultrawork partition mode</span>
+        </div>
+        <div class="kw-pill">
+          <span class="kw-name">eco:</span>
+          <span class="kw-desc">Token-efficient mode (Haiku)</span>
+        </div>
+        <div class="kw-pill">
+          <span class="kw-name">deep:</span>
+          <span class="kw-desc">Thorough analysis (Opus)</span>
+        </div>
+        <div class="kw-pill">
+          <span class="kw-name">council:</span>
+          <span class="kw-desc">Multi-model consensus voting</span>
+        </div>
+        <div class="kw-pill">
+          <span class="kw-name">experts:</span>
+          <span class="kw-desc">Multi-expert panel consultation</span>
+        </div>
+      </div>
+
+      <h3>Examples</h3>
+      <pre><code><span class="comment"># PARALLEL: split work across agents</span>
+<span class="keyword">ultrawork:</span> <span class="string">add tests to all 50 service files</span>       <span class="comment"># diverse subtasks, smart model routing</span>
+<span class="keyword">ultrawork:</span> <span class="string">[partition] rename getData to fetchData</span>  <span class="comment"># file-exclusive workers, zero conflicts</span>
+<span class="keyword">swarm:</span> <span class="string">process these 100 GitHub issues</span>              <span class="comment"># routes to /ultrawork (swarm mode)</span>
+
+<span class="comment"># MODEL: control depth vs speed</span>
+<span class="keyword">eco:</span> <span class="string">find all files importing lodash</span>              <span class="comment"># fast Haiku lookup, saves tokens</span>
+<span class="keyword">deep:</span> <span class="string">analyze security of auth module</span>             <span class="comment"># thorough Opus analysis</span>
+
+<span class="comment"># CONSENSUS: get multiple perspectives</span>
+<span class="keyword">council:</span> <span class="string">should we use GraphQL or REST?</span>           <span class="comment"># models vote on a decision</span>
+<span class="keyword">experts:</span> <span class="string">review our database schema</span>               <span class="comment"># domain experts (security, perf, DX)</span></code></pre>
+
+      <div class="callout">
+        <div class="callout-title">Shorthand aliases</div>
+        <div class="callout-body"><code>ulw:</code> = ultrawork, <code>ultrapilot:</code> / <code>up:</code> = ultrawork partition mode</div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">Need help choosing?</div>
+        <div class="callout-body">See the detailed <a href="#which-tool" style="color:var(--accent-light)">Which Tool Should I Use?</a> section above for a decision flowchart and comparison tables.</div>
+      </div>
+    </section>
+
+    <!-- Workflows -->
+    <section id="workflows">
+      <h2>Common Workflows</h2>
+
+      <h3>New Feature</h3>
+      <div class="workflow">
+        <span class="wf-step">/explore</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/architect</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/implement</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/verify</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/commit</span>
+      </div>
+
+      <h3>Bug Fix</h3>
+      <div class="workflow">
+        <span class="wf-step">/explore</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/implement</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/verify</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/commit</span>
+      </div>
+
+      <h3>Test-Driven Development</h3>
+      <div class="workflow">
+        <span class="wf-step">/tdd RED</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/tdd GREEN</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/tdd REFACTOR</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/verify</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/commit</span>
+      </div>
+
+      <h3>Code Review &amp; Fix</h3>
+      <div class="workflow">
+        <span class="wf-step">code-review</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/implement</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/verify</span>
+      </div>
+
+      <h3>Multi-Expert Decision</h3>
+      <div class="workflow">
+        <span class="wf-step">/consensus</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/architect</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/implement</span>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">Tip</div>
+        <div class="callout-body"><code>/do</code> auto-detects these patterns. Saying <code>/do fix the login bug</code> will run the Bug Fix chain automatically.</div>
+      </div>
+    </section>
+
+    <!-- Parallel -->
+    <section id="parallel">
+      <h2>Parallel Execution</h2>
+      <p>The <code>/ultrawork</code> command supports three modes for parallel execution. The <code>swarm:</code> magic keyword is a shorthand that routes to <code>/ultrawork</code> in swarm mode.</p>
+
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>Best For</th><th>How It Works</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>/ultrawork (general)</strong></td>
+            <td>General parallel work, mixed-complexity tasks</td>
+            <td>Spawns background agents with smart model routing (Haiku/Sonnet/Opus based on task).</td>
+          </tr>
+          <tr>
+            <td><strong>/ultrawork (partition)</strong></td>
+            <td>Codebase-wide refactoring, bulk file changes</td>
+            <td>Partitions files across workers with exclusive ownership. Zero merge conflicts.</td>
+          </tr>
+          <tr>
+            <td><strong>/ultrawork (swarm)</strong></td>
+            <td>Batch processing (issues, migrations, tests)</td>
+            <td>SQLite task queue with retry logic. Guaranteed completion even if individual tasks fail.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Usage</h3>
+      <pre><code><span class="comment"># Explicit mode selection:</span>
+<span class="keyword">/ultrawork</span> <span class="string">add tests to all 50 service files</span>                       <span class="comment"># general mode (default)</span>
+<span class="keyword">/ultrawork</span> <span class="flag">[partition]</span> <span class="string">rename getData to fetchData in all files</span>  <span class="comment"># partition mode</span>
+<span class="keyword">/ultrawork</span> <span class="flag">[swarm]</span> <span class="string">process these 100 GitHub issues</span>              <span class="comment"># swarm mode</span>
+
+<span class="comment"># Magic keywords:</span>
+<span class="keyword">ultrawork:</span> <span class="string">add tests to all 50 service files</span>                      <span class="comment"># general mode</span>
+<span class="keyword">ultrapilot:</span> <span class="string">rename getData to fetchData everywhere</span>               <span class="comment"># partition mode (alias)</span>
+<span class="keyword">swarm:</span> <span class="string">process these 100 GitHub issues</span>                          <span class="comment"># swarm mode (alias)</span></code></pre>
+    </section>
+
+    <!-- Context Management -->
+    <section id="context">
+      <h2>Context Management</h2>
+      <p>Claude Code sessions have a context window limit. These tools help you work across multiple sessions.</p>
+
+      <h3>Handoff / Catchup Cycle</h3>
+      <div class="workflow">
+        <span class="wf-step">Do work</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/handoff</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/clear</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">/catchup</span>
+        <span class="wf-arrow">&rarr;</span>
+        <span class="wf-step">Continue</span>
+      </div>
+
+      <p><code>/handoff</code> saves your current state to <code>_HANDOFF.md</code>, including:</p>
+      <ul style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px;">
+        <li>Original goal and current progress</li>
+        <li>Modified files with descriptions</li>
+        <li>Next steps and architecture decisions</li>
+        <li>Any blockers or open questions</li>
+      </ul>
+
+      <div class="callout warning">
+        <div class="callout-title">Watch for these signals</div>
+        <div class="callout-body">Repetitive responses, losing track of goals, degrading code quality, or context limit warnings. Run <code>/handoff</code> before it becomes critical.</div>
+      </div>
+    </section>
+
+    <!-- Best Practices -->
+    <section id="best-practices">
+      <h2>Best Practices</h2>
+      <p>Patterns and rules that make Claude Code sessions more reliable and efficient.</p>
+
+      <h3>Self-Verification</h3>
+      <p>Before declaring any work complete, Claude follows this checklist:</p>
+      <ol style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li>Run the project's test/lint commands on modified files</li>
+        <li>Verify the change actually addresses the original request</li>
+        <li>If checks fail, fix before reporting success</li>
+        <li>For UI changes: take a screenshot to verify the visual result</li>
+      </ol>
+
+      <div class="callout tip">
+        <div class="callout-title">Highest-leverage rule</div>
+        <div class="callout-body">Self-verification is the single most impactful practice. It catches regressions, ensures completeness, and prevents the &ldquo;it works on my machine&rdquo; problem.</div>
+      </div>
+
+      <h3>When Stuck Protocol</h3>
+      <p>After 2 failed attempts at the same fix, Claude stops and:</p>
+      <ol style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li>Stops attempting fixes</li>
+        <li>Summarizes what was tried and why it failed</li>
+        <li>Suggests <code>/clear</code> and a fresh approach with lessons learned</li>
+      </ol>
+
+      <div class="callout warning">
+        <div class="callout-title">Why this matters</div>
+        <div class="callout-body">Repeated failed fixes pollute context and lead to over-correction. A clean restart with lessons learned is faster than a 10th attempt in degraded context.</div>
+      </div>
+
+      <h3>Lifecycle Hooks</h3>
+      <p>Claude Code supports hooks that run automatically on lifecycle events. Configure them in <code>~/.claude/settings.json</code>.</p>
+
+      <pre><code><span class="comment"># Current hooks configured:</span>
+<span class="keyword">PreCompact</span> (auto): <span class="string">Warns before automatic context compaction</span>
+  <span class="comment">→ "Context auto-compacting — run /handoff if mid-task"</span></code></pre>
+
+      <table>
+        <thead>
+          <tr><th>Hook Event</th><th>When It Fires</th><th>Recommended Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PreCompact</strong></td><td>Before context window compaction</td><td>Warn to save state with /handoff</td></tr>
+          <tr><td><strong>PreToolUse</strong></td><td>Before a tool is called</td><td>Validate tool arguments, add guardrails</td></tr>
+          <tr><td><strong>PostToolUse</strong></td><td>After a tool returns</td><td>Transform output, add logging</td></tr>
+          <tr><td><strong>Notification</strong></td><td>When Claude sends a notification</td><td>Custom alerts (Slack, email)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Anti-Hallucination</h3>
+      <p>Enforced rules that prevent Claude from guessing about code:</p>
+      <ul style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li>Never speculate about code you haven't opened</li>
+        <li>Read files before referencing them</li>
+        <li>Search the codebase before answering questions</li>
+        <li>Verify assumptions by examining actual code</li>
+        <li>Quote sources with <code>file:line</code> references</li>
+      </ul>
+
+      <h3>Progressive Loading</h3>
+      <p>Components are loaded on demand to save context tokens:</p>
+      <ol style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li><strong>Discover</strong>: <code>cq search/get</code> returns ~200 bytes of metadata</li>
+        <li><strong>Scan</strong>: Read first 15 lines for summary (~400 bytes)</li>
+        <li><strong>Full Load</strong>: Read entire file only when executing</li>
+        <li><strong>Dependencies</strong>: Load at the phase that needs them, not upfront</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">Context budget</div>
+        <div class="callout-body">CLAUDE.md boots at ~700 tokens. The full component library is 753KB. Progressive loading means you only pay for what you use.</div>
+      </div>
+    </section>
+
+    <!-- Discovery -->
+    <section id="discovery">
+      <h2>Component Discovery</h2>
+      <p>Use <code>cq</code> (Component Query) to find components without loading the full manifest into context.</p>
+
+      <pre><code><span class="comment"># Search by name, description, capability, or trigger</span>
+<span class="keyword">cq search</span> <span class="string">testing</span>
+<span class="comment"># Output: qa-engineer (agents): QA automation engineer...</span>
+<span class="comment">#         verify (commands): Run linter, tests, and type checks...</span>
+<span class="comment">#         webapp-testing (skills): Test web apps with Playwright...</span>
+
+<span class="comment"># Get full metadata for one component</span>
+<span class="keyword">cq get</span> <span class="string">code-review</span>
+<span class="comment"># Output: name, type, path, status, capabilities, triggers, uses</span>
+
+<span class="comment"># List all active components</span>
+<span class="keyword">cq list</span>               <span class="comment"># all types</span>
+<span class="keyword">cq list</span> <span class="string">skill</span>         <span class="comment"># skills only</span>
+<span class="keyword">cq list</span> <span class="string">command</span>       <span class="comment"># commands only</span>
+<span class="keyword">cq list</span> <span class="string">agent</span>         <span class="comment"># agents only</span>
+
+<span class="comment"># Find who provides a capability</span>
+<span class="keyword">cq cap</span> <span class="string">review</span>
+
+<span class="comment"># Check dependency graph</span>
+<span class="keyword">cq deps</span> <span class="string">commit</span>
+
+<span class="comment"># Validate all component paths and statuses</span>
+<span class="keyword">cq health</span></code></pre>
+
+      <div class="callout">
+        <div class="callout-title">Dual-scope</div>
+        <div class="callout-body"><code>cq</code> reads both <code>~/.claude/manifest.json</code> (global) and <code>./.claude/manifest.json</code> (project-local) if present. Project-local components take priority.</div>
+      </div>
+    </section>
+
+    <!-- All Components -->
+    <section id="all-components">
+      <h2>All Components</h2>
+      <input type="text" class="search-box" id="componentSearch" placeholder="Filter components..." oninput="filterComponents()">
+
+      <table id="componentTable">
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/do</code></td><td><span class="card-tag tag-command">command</span></td><td>Universal auto-dispatcher</td></tr>
+          <tr><td><code>/explore</code></td><td><span class="card-tag tag-command">command</span></td><td>Read-only codebase exploration</td></tr>
+          <tr><td><code>/architect</code></td><td><span class="card-tag tag-command">command</span></td><td>Implementation planning from briefs</td></tr>
+          <tr><td><code>/implement</code></td><td><span class="card-tag tag-command">command</span></td><td>Execute implementation plan</td></tr>
+          <tr><td><code>/verify</code></td><td><span class="card-tag tag-command">command</span></td><td>Tests, lint, type-check, auto-fix</td></tr>
+          <tr><td><code>/commit</code></td><td><span class="card-tag tag-command">command</span></td><td>Safe git commit with review (inlines commit-helper)</td></tr>
+          <tr><td><code>/tdd</code></td><td><span class="card-tag tag-command">command</span></td><td>Test-driven development cycle</td></tr>
+          <tr><td><code>/consensus</code></td><td><span class="card-tag tag-command">command</span></td><td>Multi-model/expert consensus</td></tr>
+          <tr><td><code>/ultrawork</code></td><td><span class="card-tag tag-command">command</span></td><td>Parallel execution (3 modes: general, partition, swarm)</td></tr>
+          <tr><td><code>/browse</code></td><td><span class="card-tag tag-command">command</span></td><td>Browser automation</td></tr>
+          <tr><td><code>/scrape</code></td><td><span class="card-tag tag-command">command</span></td><td>Web data extraction</td></tr>
+          <tr><td><code>/deploy</code></td><td><span class="card-tag tag-command">command</span></td><td>Deploy to cloud platforms</td></tr>
+          <tr><td><code>/handoff</code></td><td><span class="card-tag tag-command">command</span></td><td>Save session state</td></tr>
+          <tr><td><code>/catchup</code></td><td><span class="card-tag tag-command">command</span></td><td>Restore session state</td></tr>
+          <tr><td><code>/workflow</code></td><td><span class="card-tag tag-command">command</span></td><td>Multi-step orchestration</td></tr>
+          <tr><td><code>/status</code></td><td><span class="card-tag tag-command">command</span></td><td>Project status check (includes verify mode)</td></tr>
+          <tr><td><code>/perf-debug</code></td><td><span class="card-tag tag-command">command</span></td><td>Performance debugging</td></tr>
+          <tr><td><code>/change-history</code></td><td><span class="card-tag tag-command">command</span></td><td>Git change analysis</td></tr>
+          <tr><td><code>/init-project</code></td><td><span class="card-tag tag-command">command</span></td><td>Project scaffolding</td></tr>
+          <tr><td><code>/setup-env</code></td><td><span class="card-tag tag-command">command</span></td><td>Environment configuration</td></tr>
+          <tr><td><code>/migrate-db</code></td><td><span class="card-tag tag-command">command</span></td><td>Database migrations</td></tr>
+          <tr><td><code>/audit</code></td><td><span class="card-tag tag-command">command</span></td><td>Setup auditing</td></tr>
+          <tr><td><code>/search-flights</code></td><td><span class="card-tag tag-command">command</span></td><td>Flight search</td></tr>
+          <tr><td><code>/test-mobile</code></td><td><span class="card-tag tag-command">command</span></td><td>Mobile testing</td></tr>
+          <tr><td><code>/create-component</code></td><td><span class="card-tag tag-command">command</span></td><td>Component scaffolding (inlines component-creator)</td></tr>
+          <tr><td><code>/ai-ready</code></td><td><span class="card-tag tag-command">command</span></td><td>AI-friendliness assessment and CLAUDE.md generation</td></tr>
+          <tr><td><code>/regenerate-index</code></td><td><span class="card-tag tag-command">command</span></td><td>Update discovery index</td></tr>
+
+          <tr><td><code>code-review</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Code review checklist (includes two-stage, security modes)</td></tr>
+          <tr><td><code>python</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Python with type safety, DI, Pydantic v2</td></tr>
+          <tr><td><code>javascript-typescript</code></td><td><span class="card-tag tag-skill">skill</span></td><td>JS/TS with ES6+, Node.js, React</td></tr>
+          <tr><td><code>frontend-design</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Production-grade frontend interfaces</td></tr>
+          <tr><td><code>backend-development</code></td><td><span class="card-tag tag-skill">skill</span></td><td>API design, databases, microservices</td></tr>
+          <tr><td><code>mobile-app-development</code></td><td><span class="card-tag tag-skill">skill</span></td><td>React Native, Flutter, iOS, Android</td></tr>
+          <tr><td><code>webapp-testing</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Playwright testing</td></tr>
+          <tr><td><code>context-compression</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Token management and compression</td></tr>
+          <tr><td><code>capability-discovery</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Find the right component</td></tr>
+          <tr><td><code>code-refactoring</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Refactoring patterns</td></tr>
+          <tr><td><code>comparison-research</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Comparison framework</td></tr>
+          <tr><td><code>deep-dive-investigator</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Multi-layer investigation</td></tr>
+          <tr><td><code>docs-fetcher</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Fetch web docs as markdown</td></tr>
+          <tr><td><code>flight-search</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Google Flights API search</td></tr>
+          <tr><td><code>keyword-router</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Magic keyword routing</td></tr>
+          <tr><td><code>mcp-builder</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Build MCP servers</td></tr>
+          <tr><td><code>model-router</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Model selection by complexity</td></tr>
+          <tr><td><code>options-math</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Black-Scholes pricing</td></tr>
+          <tr><td><code>recursive-decomposition</code></td><td><span class="card-tag tag-skill">skill</span></td><td>100+ file task decomposition</td></tr>
+          <tr><td><code>trading-portfolio</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Portfolio and options analysis</td></tr>
+          <tr><td><code>anti-rationalization</code></td><td><span class="card-tag tag-skill">skill</span></td><td>Discipline enforcement</td></tr>
+          <tr><td><code>ast-search</code></td><td><span class="card-tag tag-skill">skill</span></td><td>AST-based code search</td></tr>
+
+          <tr><td><code>orchestrator</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Multi-step workflow coordination</td></tr>
+          <tr><td><code>code-reviewer</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Strict code auditing (includes Haiku tier)</td></tr>
+          <tr><td><code>qa-engineer</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Test automation (includes Haiku tier)</td></tr>
+          <tr><td><code>researcher</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Codebase research (includes Haiku tier)</td></tr>
+          <tr><td><code>architect</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Senior software architect (includes fullstack mode)</td></tr>
+          <tr><td><code>consensus-orchestrator</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Consensus synthesis</td></tr>
+          <tr><td><code>frontend-specialist</code></td><td><span class="card-tag tag-agent">agent</span></td><td>UI/UX and CSS expert</td></tr>
+          <tr><td><code>mobile-specialist</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Mobile development</td></tr>
+          <tr><td><code>data-engineer</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Database and data pipelines</td></tr>
+          <tr><td><code>deployment-engineer</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Deployment automation</td></tr>
+          <tr><td><code>integration-specialist</code></td><td><span class="card-tag tag-agent">agent</span></td><td>API integration</td></tr>
+          <tr><td><code>flight-orchestrator</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Flight search coordination</td></tr>
+          <tr><td><code>refactor-specialist</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Code refactoring</td></tr>
+          <tr><td><code>tech-writer</code></td><td><span class="card-tag tag-agent">agent</span></td><td>Documentation specialist (includes context hygiene mode)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Adding Components -->
+    <section id="adding">
+      <h2>Adding Components</h2>
+      <p>Extend the system by creating new skills, commands, or agents.</p>
+
+      <h3>Steps</h3>
+      <ol style="margin: 12px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li>Create a file in <code>~/.claude/skills/</code>, <code>commands/</code>, or <code>agents/</code></li>
+        <li>Add an entry to <code>manifest.json</code> with path, description, capabilities, and triggers</li>
+        <li>Validate: <code>python3 -m json.tool ~/.claude/manifest.json</code></li>
+        <li>The component is now discoverable via <code>cq search</code></li>
+      </ol>
+
+      <h3>Manifest Entry Format</h3>
+      <pre><code>"my-component": {
+  "path": "./skills/my-component/SKILL.md",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "What it does in one sentence",
+  "<span class="keyword">provides</span>": {
+    "capabilities": ["my-cap-1", "my-cap-2"]
+  },
+  "<span class="keyword">uses</span>": {
+    "commands": ["/verify"],
+    "skills": ["code-review"]
+  },
+  "<span class="keyword">triggers</span>": ["when user says this", "or this"]
+}</code></pre>
+
+      <div class="callout">
+        <div class="callout-title">Or use the scaffolding command</div>
+        <div class="callout-body"><code>/create-component skill my-component "description"</code> generates the file and manifest entry automatically.</div>
+      </div>
+    </section>
+
+    <!-- Conventions -->
+    <section id="conventions">
+      <h2>Conventions</h2>
+
+      <h3>Component Design Principles</h3>
+      <ul style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li>Short and opinionated (36&ndash;145 lines) beats tutorial-length (400+ lines)</li>
+        <li>Every component declares <code>provides.capabilities</code> and <code>triggers</code></li>
+        <li>Dependencies are explicit in the <code>uses</code> field</li>
+        <li><code>manifest.json</code> is the single source of truth</li>
+        <li>On-demand retrieval over bulk loading</li>
+        <li>Don't re-read files in the same session; retain key steps after reading</li>
+      </ul>
+
+      <h3>Keeping This Guide Updated</h3>
+      <p>This guide should stay in sync with the actual component system. After any component changes:</p>
+      <ol style="margin: 8px 0 16px 24px; color: var(--text-dim); font-size: 14px; line-height: 2;">
+        <li>Run <code>cq health</code> to validate component paths and statuses</li>
+        <li>Run <code>cq list</code> to get current counts (commands, skills, agents)</li>
+        <li>Update the counts in this guide's hero, sidebar, and section headers</li>
+        <li>Update the All Components table if components were added, removed, or renamed</li>
+        <li>Update the sidebar timestamp to reflect the last edit date</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">Single command check</div>
+        <div class="callout-body"><code>cq health</code> validates all paths, statuses, and detects drift. If it reports issues, this guide likely needs updating too.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function filterComponents() {
+  const query = document.getElementById('componentSearch').value.toLowerCase();
+  const rows = document.querySelectorAll('#componentTable tbody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(query) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
